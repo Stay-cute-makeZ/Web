@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>counter</title>
+    <style>
+        body {
+            background: #222;
+            color: white;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .box {
+            text-align: center;
+            padding: 50px;
+        }
+        h2 {
+            font-size: 40px;
+        }
+        h1 {
+            font-size: 120px;
+            margin: 30px;
+            color: gray;
+        }
+        button {
+            font-size: 25px;
+            padding: 15px 30px;
+            margin: 8px;
+            border: 2px solid white;
+            border-radius: 10px;
+            background: transparent;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background: white;
+            color: black;
+        }
+    </style>
+</head>
+<body>
+    <div class="box">
+        <h2>COUNTER</h2>
+        <h1 id="num">0</h1>
+        <button onclick="plus()">+</button>
+        <button onclick="reset()">Reset</button>
+        <button onclick="minus()">-</button>
+    </div>
+    <script>
+        let count = 0;
+
+        function update() {
+            let num = document.getElementById("num");
+            num.innerText = count;
+            if (count > 0) {
+                num.style.color = "green";
+            }
+            else if (count < 0) {
+                num.style.color = "red";
+            }
+            else {
+                num.style.color = "gray";
+            }
+        }
+        function plus() {
+            count++;
+            update();
+        }
+        function minus() {
+            count--;
+            update();
+        }
+        function reset() {
+            count = 0;
+            update();
+        }
+    </script>
+</body>
+</html>
